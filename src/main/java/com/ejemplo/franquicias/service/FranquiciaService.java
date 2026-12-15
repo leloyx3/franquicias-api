@@ -167,4 +167,50 @@ public class FranquiciaService {
             .toList();
     }
 
+    public Franquicia actualizarNombreFranquicia(
+        String franquiciaId,
+        String nombre) {
+
+        Franquicia franquicia = buscarFranquicia(franquiciaId);
+
+        franquicia.nombre = nombre;
+
+        return repository.save(franquicia);
+    }
+
+    public Sucursal actualizarNombreSucursal(
+        String franquiciaId,
+        String sucursalId,
+        String nombre) {
+
+        Franquicia franquicia = buscarFranquicia(franquiciaId);
+
+        Sucursal sucursal = buscarSucursal(franquicia, sucursalId);
+
+        sucursal.nombre = nombre;
+
+        repository.save(franquicia);
+
+        return sucursal;
+    }
+
+    public Producto actualizarNombreProducto(
+        String franquiciaId,
+        String sucursalId,
+        String productoId,
+        String nombre) {
+
+        Franquicia franquicia = buscarFranquicia(franquiciaId);
+
+        Sucursal sucursal = buscarSucursal(franquicia, sucursalId);
+
+        Producto producto = buscarProducto(sucursal, productoId);
+
+        producto.nombre = nombre;
+
+        repository.save(franquicia);
+
+        return producto;
+    }
+
 }

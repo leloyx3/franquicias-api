@@ -118,4 +118,47 @@ public class FranquiciaController {
         return service.obtenerMayorStock(franquiciaId);
     }
 
+    public record ActualizarNombreRequest(
+    @NotBlank String nombre
+    ) {}
+
+    @PatchMapping("/{franquiciaId}/nombre")
+    public Franquicia actualizarNombreFranquicia(
+            @PathVariable String franquiciaId,
+            @Valid @RequestBody ActualizarNombreRequest datos) {
+
+        return service.actualizarNombreFranquicia(
+            franquiciaId,
+            datos.nombre()
+        );
+    }
+
+    @PatchMapping("/{franquiciaId}/sucursales/{sucursalId}/nombre")
+    public Sucursal actualizarNombreSucursal(
+            @PathVariable String franquiciaId,
+            @PathVariable String sucursalId,
+            @Valid @RequestBody ActualizarNombreRequest datos) {
+
+        return service.actualizarNombreSucursal(
+            franquiciaId,
+            sucursalId,
+            datos.nombre()
+        );
+    }
+
+    @PatchMapping("/{franquiciaId}/sucursales/{sucursalId}/productos/{productoId}/nombre")
+    public Producto actualizarNombreProducto(
+            @PathVariable String franquiciaId,
+            @PathVariable String sucursalId,
+            @PathVariable String productoId,
+            @Valid @RequestBody ActualizarNombreRequest datos) {
+
+        return service.actualizarNombreProducto(
+            franquiciaId,
+            sucursalId,
+            productoId,
+            datos.nombre()
+        );
+    }
+
 }
