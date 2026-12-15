@@ -31,3 +31,15 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+
+# Variables de entorno
+.env
+.env.*
+
+# Configuracion local de Postman
+.postman/
+
+# Archivos de registro
+*.log
