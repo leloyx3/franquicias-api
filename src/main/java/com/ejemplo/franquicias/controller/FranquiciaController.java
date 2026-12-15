@@ -14,6 +14,8 @@ import com.ejemplo.franquicias.model.Producto;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
+import com.ejemplo.franquicias.model.ProductoMayorStock;
+
 @RestController
 @RequestMapping("/api/franquicias")
 public class FranquiciaController {
@@ -108,5 +110,12 @@ public class FranquiciaController {
     public record ModificarStockRequest(
         @NotNull @Min(0) Integer stock
     ) {}
+
+    @GetMapping("/{franquiciaId}/mayor-stock")
+    public List<ProductoMayorStock> obtenerMayorStock(
+            @PathVariable String franquiciaId) {
+
+        return service.obtenerMayorStock(franquiciaId);
+    }
 
 }

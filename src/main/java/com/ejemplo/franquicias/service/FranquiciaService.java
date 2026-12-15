@@ -12,6 +12,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.ejemplo.franquicias.model.Producto;
 
+import com.ejemplo.franquicias.model.ProductoMayorStock;
+import java.util.Comparator;
+
 @Service
 public class FranquiciaService {
 
@@ -142,6 +145,26 @@ public class FranquiciaService {
         repository.save(franquicia);
 
         return producto;
+    }
+
+    public List<ProductoMayorStock> obtenerMayorStock(
+        String franquiciaId) {
+
+        Franquicia franquicia = buscarFranquicia(franquiciaId);
+
+        return franquicia.sucursales.stream()
+            .flatMap(sucursal -> sucursal.productos.stream()
+                .max(Comparator.comparingInt(producto -> producto.stock))
+                .stream()
+                .map(producto -> new ProductoMayorStock(
+                    sucursal.id,
+                    sucursal.nombre,
+                    producto.id,
+                    producto.nombre,
+                    producto.stock
+                ))
+            )
+            .toList();
     }
 
 }
