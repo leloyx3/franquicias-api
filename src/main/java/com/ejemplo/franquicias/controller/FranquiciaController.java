@@ -8,6 +8,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 
+import com.ejemplo.franquicias.model.Sucursal;
+
 @RestController
 @RequestMapping("/api/franquicias")
 public class FranquiciaController {
@@ -33,4 +35,21 @@ public class FranquiciaController {
     public record CrearFranquiciaRequest(
         @NotBlank String nombre
     ) {}
+
+    @PostMapping("/{franquiciaId}/sucursales")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Sucursal agregarSucursal(
+            @PathVariable String franquiciaId,
+            @Valid @RequestBody CrearSucursalRequest datos) {
+
+        return service.agregarSucursal(
+            franquiciaId,
+            datos.nombre()
+        );
+    }
+
+    public record CrearSucursalRequest(
+        @NotBlank String nombre
+    ) {}
+
 }
