@@ -10,6 +10,10 @@ import java.util.List;
 
 import com.ejemplo.franquicias.model.Sucursal;
 
+import com.ejemplo.franquicias.model.Producto;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
 @RestController
 @RequestMapping("/api/franquicias")
 public class FranquiciaController {
@@ -50,6 +54,26 @@ public class FranquiciaController {
 
     public record CrearSucursalRequest(
         @NotBlank String nombre
+    ) {}
+
+    @PostMapping("/{franquiciaId}/sucursales/{sucursalId}/productos")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Producto agregarProducto(
+            @PathVariable String franquiciaId,
+            @PathVariable String sucursalId,
+            @Valid @RequestBody CrearProductoRequest datos) {
+
+        return service.agregarProducto(
+            franquiciaId,
+            sucursalId,
+            datos.nombre(),
+            datos.stock()
+        );
+    }
+
+    public record CrearProductoRequest(
+        @NotBlank String nombre,
+        @NotNull @Min(0) Integer stock
     ) {}
 
 }

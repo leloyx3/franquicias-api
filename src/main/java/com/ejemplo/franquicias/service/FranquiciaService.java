@@ -10,6 +10,8 @@ import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.ejemplo.franquicias.model.Producto;
+
 @Service
 public class FranquiciaService {
 
@@ -52,5 +54,43 @@ public class FranquiciaService {
 
         return sucursal;
     }
-    
+
+    public Sucursal buscarSucursal(
+        Franquicia franquicia, String sucursalId) {
+
+        for (Sucursal sucursal : franquicia.sucursales) {
+
+            if (sucursal.id.equals(sucursalId)) {
+                return sucursal;
+            }
+        }
+
+        throw new ResponseStatusException(
+            HttpStatus.NOT_FOUND,
+            "Sucursal no encontrada"
+        );
+    }
+
+    public Producto agregarProducto(
+        String franquiciaId,
+        String sucursalId,
+        String nombre,
+        int stock) {
+
+        Franquicia franquicia = buscarFranquicia(franquiciaId);
+
+        Sucursal sucursal = buscarSucursal(franquicia, sucursalId);
+
+        Producto producto = new Producto();
+        producto.id = UUID.randomUUID().toString();
+        producto.nombre = nombre;
+        producto.stock = stock;
+
+        sucursal.productos.add(producto);
+
+        repository.save(franquicia);
+
+        return producto;
+    }
+
 }
