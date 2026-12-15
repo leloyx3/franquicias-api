@@ -93,4 +93,55 @@ public class FranquiciaService {
         return producto;
     }
 
+    public Producto buscarProducto(
+        Sucursal sucursal, String productoId) {
+
+        for (Producto producto : sucursal.productos) {
+
+            if (producto.id.equals(productoId)) {
+                return producto;
+            }
+        }
+
+        throw new ResponseStatusException(
+            HttpStatus.NOT_FOUND,
+            "Producto no encontrado"
+        );
+    }
+
+    public void eliminarProducto(
+        String franquiciaId,
+        String sucursalId,
+        String productoId) {
+
+        Franquicia franquicia = buscarFranquicia(franquiciaId);
+
+        Sucursal sucursal = buscarSucursal(franquicia, sucursalId);
+
+        Producto producto = buscarProducto(sucursal, productoId);
+
+        sucursal.productos.remove(producto);
+
+        repository.save(franquicia);
+    }
+
+    public Producto modificarStock(
+        String franquiciaId,
+        String sucursalId,
+        String productoId,
+        int stock) {
+
+        Franquicia franquicia = buscarFranquicia(franquiciaId);
+
+        Sucursal sucursal = buscarSucursal(franquicia, sucursalId);
+
+        Producto producto = buscarProducto(sucursal, productoId);
+
+        producto.stock = stock;
+
+        repository.save(franquicia);
+
+        return producto;
+    }
+
 }

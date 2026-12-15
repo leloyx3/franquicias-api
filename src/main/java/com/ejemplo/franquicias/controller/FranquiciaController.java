@@ -76,4 +76,37 @@ public class FranquiciaController {
         @NotNull @Min(0) Integer stock
     ) {}
 
+    @DeleteMapping("/{franquiciaId}/sucursales/{sucursalId}/productos/{productoId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminarProducto(
+            @PathVariable String franquiciaId,
+            @PathVariable String sucursalId,
+            @PathVariable String productoId) {
+
+        service.eliminarProducto(
+            franquiciaId,
+            sucursalId,
+            productoId
+        );
+    }
+
+    @PatchMapping("/{franquiciaId}/sucursales/{sucursalId}/productos/{productoId}/stock")
+    public Producto modificarStock(
+            @PathVariable String franquiciaId,
+            @PathVariable String sucursalId,
+            @PathVariable String productoId,
+            @Valid @RequestBody ModificarStockRequest datos) {
+
+        return service.modificarStock(
+            franquiciaId,
+            sucursalId,
+            productoId,
+            datos.stock()
+        );
+    }
+
+    public record ModificarStockRequest(
+        @NotNull @Min(0) Integer stock
+    ) {}
+
 }
