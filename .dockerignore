@@ -1,0 +1,12 @@
+target/
+.git/
+.gitignore
+.vscode/
+.idea/
+.postman/
+postman/
+.env
+.env.*
+*.log
+HELP.md
+README.md
