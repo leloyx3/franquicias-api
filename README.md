@@ -18,7 +18,7 @@ API REST para la administración de franquicias, sucursales y productos, con con
 | JUnit 5 y Mockito | Pruebas automatizadas |
 | Docker | Empaquetado y ejecución de la aplicación |
 | Render | Despliegue en la nube |
-| Terraform (proveedor Render 1.9.2) | Definición e importación del servicio web existente |
+| Terraform | Infraestructura como código para Render y MongoDB Atlas |
 | Postman | Colección de solicitudes y pruebas manuales |
 | Git y GitHub | Control de versiones |
 
@@ -33,6 +33,7 @@ flowchart TD
     E --> F[(MongoDB Atlas)]
     G[GitHub] --> H[Render / Docker]
     I[Terraform] -. Configuración del servicio .-> H
+    I -. Configuración de persistencia .-> F
     H --> B
 ```
 
@@ -55,7 +56,13 @@ terraform/
 ├── main.tf
 ├── variables.tf
 ├── outputs.tf
-└── .terraform.lock.hcl
+├── .terraform.lock.hcl
+└── mongodb-atlas/
+    ├── main.tf
+    ├── variables.tf
+    ├── cluster.tf
+    ├── import.tf
+    └── .terraform.lock.hcl
 Dockerfile
 pom.xml
 ```
@@ -278,7 +285,7 @@ El plan gratuito puede suspender el servicio durante períodos de inactividad, p
 
 El directorio `terraform/` define el servicio web de Render ya existente mediante el proveedor `render-oss/render` versión 1.9.2. Se ha importado el servicio y se ha comprobado que `terraform plan` no propone cambios. La configuración incluye protección contra destrucción y excluye de la gestión de cambios las variables de entorno.
 
-**Alcance:** Terraform gestiona la definición del servicio web, no aprovisiona el clúster ni la base de datos MongoDB Atlas. Estos últimos fueron configurados manualmente. La configuración está vinculada al entorno de Render del proyecto; no es un aprovisionamiento completo y portable para otra cuenta.
+**Alcance:** Terraform gestiona la infraestructura existente del servicio web en Render y del clúster de persistencia en MongoDB Atlas. Ambas configuraciones se administran de manera independiente y fueron importadas y validadas sin cambios en la infraestructura remota. El aprovisionamiento desde cero no fue ejecutado.
 
 Para validar la configuración sin acceso a la cuenta original:
 
@@ -302,6 +309,58 @@ terraform plan
 
 Si ya está importado, omitir `terraform import`. Durante la validación se obtuvo `No changes. Your infrastructure matches the configuration.` No se requiere ejecutar `terraform apply` ni `terraform destroy`. Los archivos de estado pueden contener secretos y no deben compartirse ni subirse a Git.
 
+### Infraestructura de persistencia con Terraform
+
+La infraestructura de MongoDB Atlas también se encuentra definida mediante Terraform, utilizando el proveedor oficial `mongodb/mongodbatlas`.
+
+La configuración está ubicada en `terraform/mongodb-atlas/` y se administra de manera independiente de la infraestructura de Render.
+
+**Características del clúster:**
+
+- Nombre: EPAM.
+- Plan: M0 (gratuito).
+- Proveedor de nube: AWS.
+- Región: US_EAST_1.
+- Motor: MongoDB 8.0.
+- Arquitectura: Replica Set.
+- Protección contra eliminación accidental mediante `prevent_destroy`.
+
+**Variables de entorno requeridas:**
+
+- `MONGODB_ATLAS_PUBLIC_KEY`
+- `MONGODB_ATLAS_PRIVATE_KEY`
+- `TF_VAR_atlas_project_id`
+
+**Comandos de inicialización y validación:**
+
+```bash
+cd terraform/mongodb-atlas
+terraform init
+terraform validate
+```
+
+Para importar el clúster existente desde PowerShell:
+
+```powershell
+terraform import mongodbatlas_advanced_cluster.epam "$($env:TF_VAR_atlas_project_id)/EPAM"
+```
+
+Para verificar la sincronización de la infraestructura:
+
+```bash
+terraform plan
+```
+
+La importación y validación del clúster existente se realizaron exitosamente, obteniendo el siguiente resultado:
+
+```text
+No changes. Your infrastructure matches the configuration.
+```
+
+La infraestructura existente fue importada sin realizar modificaciones ni generar recursos adicionales. El aprovisionamiento desde cero no fue ejecutado.
+
+Las credenciales y los archivos de estado de Terraform se mantienen fuera del repositorio por razones de seguridad.
+
 ## Seguridad
 
 - Las credenciales se inyectan mediante variables de entorno, no en el código fuente.
@@ -313,4 +372,4 @@ Si ya está importado, omitir `terraform import`. Durante la validación se obtu
 
 Se implementaron los ocho criterios de aceptación: Spring Boot, creación de franquicias, sucursales y productos, eliminación de productos, modificación de stock, consulta de mayor stock por sucursal y persistencia en la nube.
 
-Como puntos adicionales se implementaron Docker, programación funcional, actualización de los tres tipos de nombres y despliegue en la nube. Se incorporó Terraform para el servicio de aplicación; el aprovisionamiento de la persistencia mediante infraestructura como código queda fuera del alcance de esta configuración.
+Como puntos adicionales se implementaron Docker, programación funcional, actualización de nombres de franquicias, sucursales y productos, despliegue en la nube e infraestructura como código mediante Terraform para Render y MongoDB Atlas. Ambas infraestructuras existentes fueron importadas y validadas exitosamente, obteniendo planes sin cambios. El aprovisionamiento desde cero no fue probado.
