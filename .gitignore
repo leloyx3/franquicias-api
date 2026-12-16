@@ -53,3 +53,12 @@ build/
 *.tfplan
 crash.log
 crash.*.log
+
+# Variables privadas de Postman
+.postman/
+postman/globals/
+postman/environments/
+
+# Archivos locales de Postman
+postman/collections/
+coleccion-postman.zip

@@ -1,0 +1,425 @@
+{
+  "info": {
+    "name": "FranquiciasCollectionPostMan",
+    "description": "Colección de 17 solicitudes convertidas de los archivos YAML originales. Las URLs y los identificadores de prueba se parametrizaron, conservando los valores de ejemplo. Para una base nueva, crear franquicia, copiar su ID a franquicia_id, crear sucursales y actualizar sus IDs; crear los productos necesarios y actualizar sus IDs antes de consultar, modificar o eliminar. Ejecutar las solicitudes manualmente según sus dependencias; no se garantiza una ejecución secuencial de toda la colección, porque incluye casos negativos y una eliminación. Para Render, configurar api_key en un entorno local de Postman y no compartir ni exportar su valor.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "BD",
+      "item": [
+        {
+          "name": "Validar MongoDB",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}",
+            "description": "Petición original a la raíz del servidor. Si no hay ruta GET /, devuelve 404; esto solo comprueba que el servidor responde. Para comprobar acceso a datos, usar Consultar Franquicias (ALL)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Franquicias",
+      "item": [
+        {
+          "name": "Crear Franquicias",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Supermercado ABC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar Franquicias (ALL)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/franquicias"
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Franquicias (Nombre)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/nombre",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Supermercado ABC Colombia\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sucursales",
+      "item": [
+        {
+          "name": "CrearSucursal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/sucursales",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Barranquilla\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Nombre Sucursal (Soledad)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/sucursales/{{sucursal_soledad_id}}/nombre",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Soledad Centro\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "Agregar Productos (Soledad)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/sucursales/{{sucursal_soledad_id}}/productos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pan\",\n  \"stock\": 80\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Agregar Productos (Barranquilla)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/sucursales/{{sucursal_barranquilla_id}}/productos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pan\",\n  \"stock\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar Producto (Arroz - Barranquilla)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/sucursales/{{sucursal_barranquilla_id}}/productos/{{producto_arroz_barranquilla_id}}",
+            "description": "Operación destructiva sobre el producto indicado. El ID de la prueba original ya fue eliminado; para repetir un caso exitoso, crear otro producto y actualizar producto_arroz_barranquilla_id."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Nombre Productos (Soledad)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/sucursales/{{sucursal_soledad_id}}/productos/{{producto_arroz_soledad_id}}/nombre",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Arroz Premium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Stock Productos",
+      "item": [
+        {
+          "name": "Modificar Stock (Arroz - Soledad)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/sucursales/{{sucursal_soledad_id}}/productos/{{producto_arroz_soledad_id}}/stock",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar por mayor Stock (ALL)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/mayor-stock"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pruebas de validación de errores con PostMan",
+      "item": [
+        {
+          "name": "Crear Franquicias (Nombre en Blanco)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Caso negativo: se espera HTTP 400 para los datos inválidos indicados."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Producto con Stock (Negativo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/sucursales/{{sucursal_soledad_id}}/productos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Chocolate\",\n  \"stock\": -10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Caso negativo: se espera HTTP 400 para los datos inválidos indicados."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Productos (Sin Stock)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/franquicias/{{franquicia_id}}/sucursales/{{sucursal_soledad_id}}/productos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Chocolate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Caso negativo: se espera HTTP 400 para los datos inválidos indicados."
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar Franquicias (Inexsistente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/franquicias/999/mayor-stock",
+            "description": "Caso negativo: se espera HTTP 404 para una franquicia inexistente."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pruebas API en la nube",
+      "item": [
+        {
+          "name": "Prueba franquicias Nube",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{cloud_base_url}}/api/franquicias",
+            "description": "Consulta en Render. Configurar api_key localmente; no compartir su valor. Una clave válida permite la consulta (200); sin clave o con clave incorrecta se espera 401."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string",
+      "description": "URL del servidor local, sin barra final."
+    },
+    {
+      "key": "cloud_base_url",
+      "value": "https://franquicias-api-ocij.onrender.com",
+      "type": "string",
+      "description": "URL del servicio en Render, sin barra final."
+    },
+    {
+      "key": "franquicia_id",
+      "value": "6b217e14e53d1ce0138af42c",
+      "type": "string",
+      "description": "ID de la franquicia; reemplazar si se crea una nueva."
+    },
+    {
+      "key": "sucursal_soledad_id",
+      "value": "5949135f-5074-4d32-a269-3ef6ef60a093",
+      "type": "string",
+      "description": "ID de la sucursal Soledad (Soledad Centro)."
+    },
+    {
+      "key": "sucursal_barranquilla_id",
+      "value": "6461910f-1de3-4cb1-ac15-55ea481c8f79",
+      "type": "string",
+      "description": "ID de la sucursal Barranquilla."
+    },
+    {
+      "key": "producto_arroz_soledad_id",
+      "value": "13599380-626a-4205-8ed0-5c7d707d863c",
+      "type": "string",
+      "description": "ID del producto Arroz (Arroz Premium) en Soledad."
+    },
+    {
+      "key": "producto_arroz_barranquilla_id",
+      "value": "122d3919-2cb6-4ad4-a6ce-490d90b252a4",
+      "type": "string",
+      "description": "ID del producto Arroz en Barranquilla. El original ya fue eliminado durante las pruebas."
+    },
+    {
+      "key": "api_key",
+      "value": "",
+      "type": "string",
+      "description": "Sin valor compartido. Configurar localmente la clave de la aplicación en un entorno de Postman."
+    }
+  ]
+}
